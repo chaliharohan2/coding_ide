@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Task Tracker</h1>
+    <p class="subtitle">Keep track of what needs doing.</p>
+  </header>
+
+  <main class="container">
+    <form id="new-task-form" class="new-task">
+      <input id="new-task-title" type="text" placeholder="What needs to be done?" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Add task</button>
+    </form>
+
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">To do</button>
+      <button class="filter" data-filter="done">Done</button>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <p id="summary" class="summary"></p>
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <script src="static/app.js"></script>
+</body>
+</html>
