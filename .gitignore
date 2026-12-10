@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Maintenance Studio
+.ide_history/
+taskapp/data/*.tmp
+finetune.jsonl

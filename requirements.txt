@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn>=0.27
+httpx>=0.27
+pydantic>=2
+# Optional: lets the IDE load the app in a headless browser after each change and catch
+# JavaScript errors. After installing run:  python -m playwright install chromium
+playwright>=1.40

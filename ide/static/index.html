@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance Studio</title>
+  <link rel="stylesheet" href="/ide-static/ide.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> Maintenance Studio</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="app">Your app</button>
+      <button class="tab" data-tab="code">Code</button>
+      <button class="tab" data-tab="history">Change history</button>
+      <button class="tab" data-tab="knowledge">What the assistant knows</button>
+    </nav>
+    <div class="status">
+      <span class="pill" id="model-pill" title="">Model: …</span>
+      <span class="pill" id="app-pill">App: …</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="workspace">
+      <!-- App preview -->
+      <div class="panel active" id="panel-app">
+        <div class="toolbar">
+          <button class="btn" id="btn-reload" title="Reload the app">⟳ Reload</button>
+          <button class="btn" id="btn-point" title="Click something in the app to tell the assistant what you mean">🎯 Point at something</button>
+          <span class="hint" id="point-hint" hidden>Click any part of the app below… (Esc to cancel)</span>
+          <span class="spacer"></span>
+          <a class="btn btn-ghost" href="/preview/" target="_blank">Open in new tab ↗</a>
+        </div>
+        <iframe id="preview" src="/preview/" title="App preview"></iframe>
+      </div>
+
+      <!-- Code -->
+      <div class="panel" id="panel-code">
+        <div class="code-layout">
+          <aside class="file-tree" id="file-tree"></aside>
+          <div class="editor-wrap">
+            <div class="toolbar">
+              <strong id="editor-path">Choose a file</strong>
+              <span class="tag" id="editor-ro" hidden>read-only for the assistant</span>
+              <span class="spacer"></span>
+              <button class="btn" id="btn-save" disabled>Save &amp; check</button>
+            </div>
+            <textarea id="editor" spellcheck="false" placeholder="Pick a file on the left."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="panel" id="panel-history">
+        <div class="toolbar">
+          <strong>Every change made to the app</strong>
+          <span class="spacer"></span>
+          <button class="btn" id="btn-run-checks">Run health checks</button>
+        </div>
+        <div class="scroll" id="history-list"></div>
+      </div>
+
+      <!-- Knowledge -->
+      <div class="panel" id="panel-knowledge">
+        <div class="scroll knowledge">
+          <p class="muted">This is how the assistant is “tuned” to this app. It reads both documents before every request.
+            Developers describe the codebase and its rules; the assistant and the team add learnings as they go.</p>
+          <div class="teach">
+            <input id="teach-input" placeholder="Teach the assistant a rule, e.g. “Always ask before deleting data”">
+            <button class="btn btn-primary" id="btn-teach">Teach</button>
+          </div>
+          <h3>Learnings</h3>
+          <textarea id="kn-learnings" class="kn" spellcheck="false"></textarea>
+          <h3>Project guide <span class="muted">(written by the developers)</span></h3>
+          <textarea id="kn-guide" class="kn tall" spellcheck="false"></textarea>
+          <button class="btn btn-primary" id="btn-save-knowledge">Save</button>
+          <span class="muted" id="kn-saved"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <aside class="chat">
+      <div class="chat-head">
+        <div>
+          <strong>Your assistant</strong>
+          <div class="muted small">Tell it what's wrong or what you'd like changed.</div>
+        </div>
+        <button class="btn btn-ghost small" id="btn-new-chat" title="Start a new conversation">New chat</button>
+      </div>
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <p>Hi! I look after this app. Describe a problem or a change in your own words — I'll make it, test it and show you the result.</p>
+          <div class="suggestions" id="suggestions">
+            <button>Make the header dark green</button>
+            <button>Add a priority (low / normal / high) to each task</button>
+            <button>Show the date each task was added</button>
+            <button>Add a “Clear finished tasks” button</button>
+            <button>How are tasks saved?</button>
+          </div>
+        </div>
+      </div>
+      <div class="pointed" id="pointed" hidden>
+        <span>📍 <span id="pointed-label"></span></span>
+        <button class="x" id="pointed-clear" title="Remove">✕</button>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="3" placeholder="e.g. “The add button should be green and say ‘New task’”"></textarea>
+        <button class="btn btn-primary" id="send" type="submit">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <div class="toolbar"><strong id="modal-title"></strong><span class="spacer"></span><button class="btn" id="modal-close">Close</button></div>
+      <div class="scroll" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/ide-static/ide.js"></script>
+</body>
+</html>
